@@ -1,53 +1,316 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ninja</title>
   <style>
+    :root {
+      --bg: #07090d;
+      --card: rgba(255, 255, 255, 0.035);
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --muted: #64748b;
+      --accent: #38bdf8;
+      --warn: #f59e0b;
+      --glow: rgba(56, 189, 248, 0.22);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, sans-serif;
-      min-width: 250px;
-      max-width: 100%;
-      padding: 18px;
-      margin: 0;
-      background: #18181b;
-      color: #f4f4f5;
+      width: 308px;
+      background: radial-gradient(circle at top, #0d1526 0%, var(--bg) 68%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      padding: 16px;
+      user-select: none;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.14em;
+    }
+    .brand img {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+    }
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: 0.15s ease;
+    }
+    .icon-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.2); }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 14px 14px;
       text-align: center;
-      box-sizing: border-box;
+      margin-bottom: 10px;
     }
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    h2 { margin: 0; font-size: 18px; }
-    .icon-btn { background: none; border: none; color: #a1a1aa; font-size: 20px; cursor: pointer; padding: 4px; }
-    .domain { font-size: 13px; color: #a1a1aa; margin-bottom: 18px; word-break: break-all; }
-    .power-btn {
-      width: 80px; height: 80px; border-radius: 50%; border: none;
-      background: #2563eb; color: white; font-size: 32px; cursor: pointer;
-      box-shadow: 0 0 15px rgba(37, 99, 235, 0.5); transition: 0.2s;
+    .power-ring {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      background: radial-gradient(circle, var(--glow) 0%, transparent 72%);
+      color: var(--accent);
+      cursor: pointer;
+      display: inline-grid;
+      place-items: center;
+      margin-bottom: 9px;
+      box-shadow: 0 0 24px var(--glow);
+      transition: all 0.2s ease;
     }
-    .power-btn.off { background: #3f3f46; color: #a1a1aa; box-shadow: none; }
-    .stats { margin-top: 16px; font-size: 13px; color: #d4d4d8; }
-    .count { font-size: 24px; font-weight: bold; color: #ef4444; display: block; margin-top: 4px; }
-    .tools { margin-top: 18px; border-top: 1px solid #27272a; padding-top: 14px; }
+    .power-ring.off {
+      border-color: var(--muted);
+      background: transparent;
+      color: var(--muted);
+      box-shadow: none;
+    }
+    .domain {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .metrics {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 5px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .metrics b { color: var(--accent); font-weight: 600; }
+
+    .shield-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .shield-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 6px 0;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .seg-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+    .seg-btn[data-level="aggressive"].active {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--warn);
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.38);
+    }
+    .seg-btn[data-level="off"].active {
+      background: rgba(100, 116, 139, 0.2);
+      color: #cbd5e1;
+      box-shadow: none;
+    }
+    .warn-note {
+      display: none;
+      font-size: 11px;
+      color: var(--warn);
+      margin-top: 7px;
+      line-height: 1.35;
+    }
+    .warn-note.show { display: block; }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 3px 13px;
+      margin-bottom: 10px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 12px;
+      color: #cbd5e1;
+      border-bottom: 1px solid var(--border);
+    }
+    .row:last-child { border-bottom: none; }
+    .dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+    input[type="checkbox"] {
+      appearance: none;
+      width: 30px;
+      height: 17px;
+      background: #1e293b;
+      border-radius: 999px;
+      position: relative;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    input[type="checkbox"]::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #94a3b8;
+      transition: 0.2s;
+    }
+    input[type="checkbox"]:checked { background: rgba(56, 189, 248, 0.28); }
+    input[type="checkbox"]:checked::after {
+      transform: translateX(13px);
+      background: var(--accent);
+    }
+
     .picker-btn {
-      width: 100%; padding: 12px; background: #27272a; color: #f4f4f5;
-      border: 1px solid #3f3f46; border-radius: 8px; cursor: pointer; font-size: 14px;
+      width: 100%;
+      padding: 9px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: 0.15s ease;
     }
+    .picker-btn:hover {
+      border-color: rgba(56, 189, 248, 0.4);
+      color: var(--accent);
+    }
+    .picker-btn:disabled { opacity: 0.4; cursor: default; }
   </style>
 </head>
 <body>
-  <div class="header">
-    <h2>AdKill Pro</h2>
-    <button id="optionsBtn" class="icon-btn" title="Filter Dashboard">⚙️</button>
+  <div class="top-bar">
+    <div class="brand">
+      <img src="icon.png" alt="Ninja" />
+      <span>NINJA</span>
+    </div>
+    <button id="optionsBtn" class="icon-btn" title="Filter Engine & Lists">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="4" y1="6" x2="20" y2="6"></line>
+        <line x1="4" y1="12" x2="14" y2="12"></line>
+        <line x1="4" y1="18" x2="18" y2="18"></line>
+      </svg>
+    </button>
   </div>
-  <div class="domain" id="currentDomain">Loading...</div>
-  <button id="powerBtn" class="power-btn" title="Toggle AdKill on this site">⏻</button>
-  <div class="stats">
-    Blocked on this page
-    <span class="count" id="blockedCount">0</span>
+
+  <div class="hero">
+    <button id="powerBtn" class="power-ring" title="Toggle Site Shield">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+        <line x1="12" y1="2" x2="12" y2="12"></line>
+      </svg>
+    </button>
+    <div id="currentDomain" class="domain">Loading...</div>
+    <div class="metrics">
+      <span><b id="blockedCount">0</b> blocked</span>
+      <span>•</span>
+      <span><b id="timeSaved">0s</b> saved</span>
+    </div>
   </div>
-  <div class="tools">
-    <button id="pickerBtn" class="picker-btn">🎯 Element Picker</button>
+
+  <div class="shield-box">
+    <div class="shield-label">Web Ad & Tracker Shield</div>
+    <div class="segmented" id="shieldGroup">
+      <button class="seg-btn" data-level="off">Off</button>
+      <button class="seg-btn active" data-level="standard">Standard</button>
+      <button class="seg-btn" data-level="aggressive">Aggressive</button>
+    </div>
+    <div id="aggressiveWarn" class="warn-note">
+      ⚠ Aggressive blocks 3rd-party scripts & popups — may break some websites.
+    </div>
   </div>
+
+  <div class="panel">
+    <label class="row">
+      <span><i class="dot" style="background:#f59e0b;"></i>Block Scripts on This Site</span>
+      <input type="checkbox" id="toggleBlockScripts" />
+    </label>
+    <label class="row">
+      <span><i class="dot" style="background:#38bdf8;"></i>Cookie & Social Trackers</span>
+      <input type="checkbox" id="toggleCookies" checked />
+    </label>
+    <label class="row">
+      <span><i class="dot" style="background:#38bdf8;"></i>Fingerprint & Beacon Shield</span>
+      <input type="checkbox" id="toggleFingerprint" checked />
+    </label>
+    <label class="row">
+      <span><i class="dot" style="background:#0088ff;"></i>YouTube Ads & Sponsors</span>
+      <input type="checkbox" id="toggleSponsors" checked />
+    </label>
+    <label class="row">
+      <span><i class="dot" style="background:#38bdf8;"></i>YouTube Intros, Outros & Cards</span>
+      <input type="checkbox" id="toggleIntrosOutros" checked />
+    </label>
+  </div>
+
+  <button id="pickerBtn" class="picker-btn">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="9"></circle>
+      <line x1="12" y1="3" x2="12" y2="7"></line>
+      <line x1="12" y1="17" x2="12" y2="21"></line>
+      <line x1="3" y1="12" x2="7" y2="12"></line>
+      <line x1="17" y1="12" x2="21" y2="12"></line>
+    </svg>
+    Element Picker
+  </button>
+
   <script src="popup.js"></script>
 </body>
 </html>

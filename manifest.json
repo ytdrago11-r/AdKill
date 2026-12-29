@@ -1,8 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "AdKill",
-  "version": "2.3",
-  "description": "Cross-browser network, cosmetic, and mid-segment video ad blocker with Element Picker.",
+  "name": "Ninja",
+  "version": "4.0.1",
+  "description": "Stealth web & YouTube shield with Off/Standard/Aggressive modes, script blocking, and blue timeline segment skipping.",
+  "icons": {
+    "128": "icon.png"
+  },
   "browser_specific_settings": {
     "gecko": {
       "id": "adkill-pro@local.addon",
@@ -19,9 +22,7 @@
     "declarativeNetRequest",
     "declarativeNetRequestFeedback",
     "storage",
-    "tabs",
-    "scripting",
-    "activeTab"
+    "tabs"
   ],
   "host_permissions": [
     "<all_urls>"
@@ -36,7 +37,6 @@
     ]
   },
   "background": {
-    "service_worker": "background.js",
     "scripts": ["background.js"]
   },
   "content_scripts": [
@@ -54,7 +54,7 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "AdKill"
+    "default_title": "Ninja"
   },
   "options_ui": {
     "page": "options.html",
