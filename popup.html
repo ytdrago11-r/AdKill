@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      min-width: 250px;
+      max-width: 100%;
+      padding: 18px;
+      margin: 0;
+      background: #18181b;
+      color: #f4f4f5;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    h2 { margin: 0; font-size: 18px; }
+    .icon-btn { background: none; border: none; color: #a1a1aa; font-size: 20px; cursor: pointer; padding: 4px; }
+    .domain { font-size: 13px; color: #a1a1aa; margin-bottom: 18px; word-break: break-all; }
+    .power-btn {
+      width: 80px; height: 80px; border-radius: 50%; border: none;
+      background: #2563eb; color: white; font-size: 32px; cursor: pointer;
+      box-shadow: 0 0 15px rgba(37, 99, 235, 0.5); transition: 0.2s;
+    }
+    .power-btn.off { background: #3f3f46; color: #a1a1aa; box-shadow: none; }
+    .stats { margin-top: 16px; font-size: 13px; color: #d4d4d8; }
+    .count { font-size: 24px; font-weight: bold; color: #ef4444; display: block; margin-top: 4px; }
+    .tools { margin-top: 18px; border-top: 1px solid #27272a; padding-top: 14px; }
+    .picker-btn {
+      width: 100%; padding: 12px; background: #27272a; color: #f4f4f5;
+      border: 1px solid #3f3f46; border-radius: 8px; cursor: pointer; font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>AdKill Pro</h2>
+    <button id="optionsBtn" class="icon-btn" title="Filter Dashboard">⚙️</button>
+  </div>
+  <div class="domain" id="currentDomain">Loading...</div>
+  <button id="powerBtn" class="power-btn" title="Toggle AdKill on this site">⏻</button>
+  <div class="stats">
+    Blocked on this page
+    <span class="count" id="blockedCount">0</span>
+  </div>
+  <div class="tools">
+    <button id="pickerBtn" class="picker-btn">🎯 Element Picker</button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
