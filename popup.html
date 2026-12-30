@@ -3,313 +3,377 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ninja</title>
+  <title>Ninja v1.0</title>
   <style>
     :root {
-      --bg: #07090d;
-      --card: rgba(255, 255, 255, 0.035);
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f8fafc;
-      --muted: #64748b;
-      --accent: #38bdf8;
-      --warn: #f59e0b;
-      --glow: rgba(56, 189, 248, 0.22);
+      --text: #f3fcf9;
+      --muted: #a5f3fc;
+      --sub: #a7f3d0;
+      --glass: rgba(3, 18, 16, 0.54);
+      --glass-hover: rgba(3, 18, 16, 0.72);
+      --border: rgba(165, 243, 252, 0.22);
+      --mint: #34d399;
+      --cyan: #22d3ee;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      width: 308px;
-      background: radial-gradient(circle at top, #0d1526 0%, var(--bg) 68%);
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    html, body {
+      width: 368px;
+      background: #021412;
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-      padding: 16px;
-      user-select: none;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    .top-bar {
+
+    /* Multi-Shade Emerald -> Jade -> Teal -> Cyan Shifting Aurora */
+    .aurora-shell {
+      position: relative;
+      padding: 20px;
+      background: linear-gradient(
+        130deg,
+        #022c22 0%,
+        #065f46 22%,
+        #0d9488 48%,
+        #0891b2 72%,
+        #10b981 90%,
+        #042f2e 100%
+      );
+      background-size: 340% 340%;
+      animation: auroraFlow 11s ease-in-out infinite;
+      overflow: hidden;
+    }
+
+    @keyframes auroraFlow {
+      0%   { background-position: 0% 25%; }
+      50%  { background-position: 100% 75%; }
+      100% { background-position: 0% 25%; }
+    }
+
+    /* Glowing Emerald & Cyan Travelling Orbs */
+    .orb {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      filter: blur(44px);
+      opacity: 0.58;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb-1 {
+      background: #22d3ee;
+      top: -80px;
+      right: -50px;
+      animation: orbMove1 9s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      background: #34d399;
+      bottom: -80px;
+      left: -50px;
+      animation: orbMove2 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbMove1 {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-150px, 120px) scale(1.22); }
+    }
+
+    @keyframes orbMove2 {
+      0%   { transform: translate(0, 0) scale(1.1); }
+      100% { transform: translate(150px, -100px) scale(0.95); }
+    }
+
+    .silhouette-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 15px;
     }
+
     .brand {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-weight: 600;
-      font-size: 14px;
-      letter-spacing: 0.14em;
+      gap: 10px;
     }
+
     .brand img {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-    }
-    .icon-btn {
-      background: var(--card);
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
       border: 1px solid var(--border);
-      color: var(--muted);
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: 0.15s ease;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
     }
-    .icon-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.2); }
 
-    .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px 14px 14px;
-      text-align: center;
-      margin-bottom: 10px;
+    .brand-info h1 {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
     }
-    .power-ring {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      border: 1.5px solid var(--accent);
-      background: radial-gradient(circle, var(--glow) 0%, transparent 72%);
-      color: var(--accent);
-      cursor: pointer;
-      display: inline-grid;
-      place-items: center;
-      margin-bottom: 9px;
-      box-shadow: 0 0 24px var(--glow);
-      transition: all 0.2s ease;
-    }
-    .power-ring.off {
-      border-color: var(--muted);
-      background: transparent;
-      color: var(--muted);
-      box-shadow: none;
-    }
-    .domain {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .metrics {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 5px;
+
+    .brand-info span {
       font-size: 11px;
-      color: var(--muted);
-    }
-    .metrics b { color: var(--accent); font-weight: 600; }
-
-    .shield-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
-    }
-    .shield-label {
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 7px;
-    }
-    .segmented {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-      gap: 3px;
-    }
-    .seg-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      font-size: 12px;
+      color: var(--sub);
       font-weight: 500;
-      padding: 6px 0;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: 0.15s ease;
     }
-    .seg-btn.active {
-      background: rgba(56, 189, 248, 0.16);
-      color: var(--accent);
-      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
-    }
-    .seg-btn[data-level="aggressive"].active {
-      background: rgba(245, 158, 11, 0.16);
-      color: var(--warn);
-      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.38);
-    }
-    .seg-btn[data-level="off"].active {
-      background: rgba(100, 116, 139, 0.2);
-      color: #cbd5e1;
-      box-shadow: none;
-    }
-    .warn-note {
-      display: none;
-      font-size: 11px;
-      color: var(--warn);
-      margin-top: 7px;
-      line-height: 1.35;
-    }
-    .warn-note.show { display: block; }
 
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 3px 13px;
-      margin-bottom: 10px;
-    }
-    .row {
-      display: flex;
+    .status-pill {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 8px 0;
-      font-size: 12px;
-      color: #cbd5e1;
-      border-bottom: 1px solid var(--border);
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(3, 18, 16, 0.58);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      color: #67e8f9;
     }
-    .row:last-child { border-bottom: none; }
-    .dot {
-      display: inline-block;
+
+    .status-pill .dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      margin-right: 8px;
-    }
-    input[type="checkbox"] {
-      appearance: none;
-      width: 30px;
-      height: 17px;
-      background: #1e293b;
-      border-radius: 999px;
-      position: relative;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    input[type="checkbox"]::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: #94a3b8;
-      transition: 0.2s;
-    }
-    input[type="checkbox"]:checked { background: rgba(56, 189, 248, 0.28); }
-    input[type="checkbox"]:checked::after {
-      transform: translateX(13px);
-      background: var(--accent);
+      background: #22d3ee;
+      box-shadow: 0 0 8px #22d3ee;
     }
 
-    .picker-btn {
+    .status-pill.off {
+      color: #cbd5e1;
+    }
+
+    .status-pill.off .dot {
+      background: #94a3b8;
+      box-shadow: none;
+    }
+
+    /* Master Stealth Toggle Card */
+    .stealth-card {
       width: 100%;
-      padding: 9px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 12.5px;
-      font-weight: 500;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(103, 232, 249, 0.34);
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
       cursor: pointer;
+      color: var(--text);
+      text-align: left;
+      box-shadow: 0 8px 24px rgba(2, 20, 18, 0.3);
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stealth-card:hover {
+      background: var(--glass-hover);
+      border-color: #67e8f9;
+      transform: translateY(-1px);
+    }
+
+    .stealth-card.off {
+      border-color: var(--border);
+    }
+
+    .stealth-copy strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .stealth-copy p {
+      font-size: 11.5px;
+      color: var(--sub);
+      line-height: 1.4;
+    }
+
+    /* Smooth Pill Switch */
+    .pill-switch {
+      position: relative;
+      width: 46px;
+      height: 25px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .pill-switch::after {
+      content: "";
+      position: absolute;
+      top: 2.5px;
+      left: 2.5px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f8fafc;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease;
+    }
+
+    .stealth-card:not(.off) .pill-switch {
+      background: linear-gradient(135deg, #34d399, #22d3ee);
+      border-color: #a5f3fc;
+    }
+
+    .stealth-card:not(.off) .pill-switch::after {
+      transform: translateX(21px);
+      background: #022c22;
+    }
+
+    /* Detailed Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 8px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(2, 20, 18, 0.22);
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-1px);
+      border-color: rgba(103, 232, 249, 0.38);
+    }
+
+    .stat-val {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-sub {
+      font-size: 9.5px;
+      color: rgba(209, 250, 229, 0.72);
+      line-height: 1.25;
+    }
+
+    /* Footer */
+    .footer {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: 0.15s ease;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid rgba(165, 243, 252, 0.16);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--sub);
     }
-    .picker-btn:hover {
-      border-color: rgba(56, 189, 248, 0.4);
-      color: var(--accent);
+
+    .reset-btn {
+      background: rgba(3, 18, 16, 0.58);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .picker-btn:disabled { opacity: 0.4; cursor: default; }
+
+    .reset-btn:hover {
+      background: rgba(34, 211, 238, 0.24);
+      border-color: #67e8f9;
+    }
   </style>
 </head>
 <body>
-  <div class="top-bar">
-    <div class="brand">
-      <img src="icon.png" alt="Ninja" />
-      <span>NINJA</span>
-    </div>
-    <button id="optionsBtn" class="icon-btn" title="Filter Engine & Lists">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <line x1="4" y1="6" x2="20" y2="6"></line>
-        <line x1="4" y1="12" x2="14" y2="12"></line>
-        <line x1="4" y1="18" x2="18" y2="18"></line>
-      </svg>
-    </button>
-  </div>
+  <div class="aurora-shell">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="silhouette-layer"></div>
 
-  <div class="hero">
-    <button id="powerBtn" class="power-ring" title="Toggle Site Shield">
-      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
-        <line x1="12" y1="2" x2="12" y2="12"></line>
-      </svg>
-    </button>
-    <div id="currentDomain" class="domain">Loading...</div>
-    <div class="metrics">
-      <span><b id="blockedCount">0</b> blocked</span>
-      <span>•</span>
-      <span><b id="timeSaved">0s</b> saved</span>
+    <div class="content">
+      <div class="header">
+        <div class="brand">
+          <img src="icon.png" alt="Ninja" />
+          <div class="brand-info">
+            <h1>Ninja</h1>
+            <span>YouTube Shadow Shield</span>
+          </div>
+        </div>
+        <span id="statusBadge" class="status-pill"><span class="dot"></span>Active</span>
+      </div>
+
+      <button id="stealthBtn" class="stealth-card" type="button">
+        <div class="stealth-copy">
+          <strong>Enable Ninja Stealth</strong>
+          <p>Eliminates pre-roll, mid-roll, banner &amp; in-segment sponsor ads at the source.</p>
+        </div>
+        <div class="pill-switch"></div>
+      </button>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="adsBlocked">0</div>
+          <div class="stat-lbl">Ads Blocked</div>
+          <div class="stat-sub">Videos &amp; banners</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="bandwidthSaved">0 MB</div>
+          <div class="stat-lbl">Data Saved</div>
+          <div class="stat-sub">Ad stream traffic</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="timeSaved">0m</div>
+          <div class="stat-lbl">Time Saved</div>
+          <div class="stat-sub">Watch time kept</div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>Ninja v1.0</span>
+        <button id="resetStatsBtn" class="reset-btn" type="button">Reset</button>
+      </div>
     </div>
   </div>
-
-  <div class="shield-box">
-    <div class="shield-label">Web Ad & Tracker Shield</div>
-    <div class="segmented" id="shieldGroup">
-      <button class="seg-btn" data-level="off">Off</button>
-      <button class="seg-btn active" data-level="standard">Standard</button>
-      <button class="seg-btn" data-level="aggressive">Aggressive</button>
-    </div>
-    <div id="aggressiveWarn" class="warn-note">
-      ⚠ Aggressive blocks 3rd-party scripts & popups — may break some websites.
-    </div>
-  </div>
-
-  <div class="panel">
-    <label class="row">
-      <span><i class="dot" style="background:#f59e0b;"></i>Block Scripts on This Site</span>
-      <input type="checkbox" id="toggleBlockScripts" />
-    </label>
-    <label class="row">
-      <span><i class="dot" style="background:#38bdf8;"></i>Cookie & Social Trackers</span>
-      <input type="checkbox" id="toggleCookies" checked />
-    </label>
-    <label class="row">
-      <span><i class="dot" style="background:#38bdf8;"></i>Fingerprint & Beacon Shield</span>
-      <input type="checkbox" id="toggleFingerprint" checked />
-    </label>
-    <label class="row">
-      <span><i class="dot" style="background:#0088ff;"></i>YouTube Ads & Sponsors</span>
-      <input type="checkbox" id="toggleSponsors" checked />
-    </label>
-    <label class="row">
-      <span><i class="dot" style="background:#38bdf8;"></i>YouTube Intros, Outros & Cards</span>
-      <input type="checkbox" id="toggleIntrosOutros" checked />
-    </label>
-  </div>
-
-  <button id="pickerBtn" class="picker-btn">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <circle cx="12" cy="12" r="9"></circle>
-      <line x1="12" y1="3" x2="12" y2="7"></line>
-      <line x1="12" y1="17" x2="12" y2="21"></line>
-      <line x1="3" y1="12" x2="7" y2="12"></line>
-      <line x1="17" y1="12" x2="21" y2="12"></line>
-    </svg>
-    Element Picker
-  </button>
 
   <script src="popup.js"></script>
 </body>
